@@ -1,0 +1,2 @@
+# Rights and publication boundary
+MIT applies only to original project software and associated documentation, not third-party images, data, logos or chat archive. Source authorship and permissions are unverified. Keep source references and complete chat archive private until rights and disclosure review. The current repository is a public bootstrap; do not infer that complete historical evidence has been uploaded.
