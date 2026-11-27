@@ -1,0 +1,22 @@
+name: CPU evidence and tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require complete archive import
+        run: test -f tools/run.py && test -f registry/file-manifest.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r archive/tranches/mb-r01-v04/reference-render/requirements.txt
+      - run: python tools/run.py audit
+      - run: python tools/run.py tests
